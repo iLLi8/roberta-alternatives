@@ -1,0 +1,30 @@
+# replicate.yaml
+python_version: "3.10"
+
+# Minimal, fast installs for CPU
+python_packages:
+  - torch
+  - transformers
+
+# Entry point: <file>:<class>
+predict: "predict.py:Predictor"
+
+# (Optional) Example schema so UI shows inputs clearly
+# This also helps when testing from the Replicate UI.
+input:
+  text:
+    type: string
+    description: "Input text to analyze"
+    default: "We laid a strong foundation for future growth."
+  target_words:
+    type: array
+    items:
+      type: string
+    description: "Words to get alternatives for (leave empty to suggest for all words)"
+    default: ["foundation"]
+  top_k:
+    type: integer
+    default: 5
+  min_conf:
+    type: number
+    default: 0.05
